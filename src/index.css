@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F6F5F1;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EFECE5;
+  --color-line: #E2DFD7;
+  --color-line-strong: #CDC8BC;
+  --color-ink: #1A2229;
+  --color-ink-muted: #5B646C;
+  --color-indigo-brand: #13314A;
+  --color-indigo-hover: #0D2437;
+  --color-crimson: #B4232C;
+  --color-crimson-soft: #FBEAEC;
+  --color-brass: #B58122;
+  --color-brass-soft: #FAF2E1;
+  --color-verdigris: #157347;
+  --color-verdigris-soft: #E8F5EE;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(ellipse 68% 45% at 8% 0%, rgba(19, 49, 74, 0.065), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 94% 6%, rgba(181, 129, 34, 0.085), transparent 60%),
+    radial-gradient(ellipse 50% 42% at 88% 92%, rgba(180, 35, 44, 0.055), transparent 60%);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+.hero-indigo-panel {
+  background-color: #102B43;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(217, 167, 74, 0.24), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(180, 35, 44, 0.22), transparent 48%),
+    linear-gradient(135deg, #0E263B 0%, #163E5E 55%, #122E46 100%);
+}
+
+.heritage-ribbon {
+  background: linear-gradient(90deg, #B4232C 0%, #B4232C 33%, #C99733 33%, #C99733 66%, #13314A 66%, #13314A 100%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth archival plate transitions */
+@keyframes plateEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes viewFade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scoreFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.06);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.96);
+  }
+}
+
+@keyframes gentleShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes correctPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.022);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes urgentPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 0.85;
+  }
+}
+
+@keyframes rankGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-plate-enter {
+  animation: plateEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-view-fade {
+  animation: viewFade 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-score-float {
+  animation: scoreFloat 1250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gentle-shake {
+  animation: gentleShake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-correct-pop {
+  animation: correctPop 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-urgent-pulse {
+  animation: urgentPulse 650ms ease-in-out infinite;
+}
+
+.animate-rank-glow {
+  animation: rankGlow 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-progress-origin {
+  transform-origin: left center;
+  animation: progressFill 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-plate-enter,
+  .animate-view-fade,
+  .animate-score-float,
+  .animate-gentle-shake,
+  .animate-correct-pop,
+  .animate-urgent-pulse,
+  .animate-rank-glow,
+  .animate-progress-origin {
+    animation: none !important;
+    transition: none !important;
+  }
+}

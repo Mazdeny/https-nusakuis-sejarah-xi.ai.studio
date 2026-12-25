@@ -1,0 +1,6 @@
+{
+  "name": "NusaKuis — Sejarah XI",
+  "description": "Game kuis interaktif Sejarah SMA Kelas XI semester genap dengan animasi menarik, skor berbasis kecepatan dan kombo, serta sistem ranking pangkat sejarawan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
